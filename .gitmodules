@@ -1,0 +1,3 @@
+[submodule "fourmolu"]
+	path = fourmolu
+	url = https://github.com/Choi-Suhyeon/fourmolu-dhall

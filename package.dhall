@@ -1,0 +1,141 @@
+let libName : Text = ""
+let version : Text = ""
+let author : Text = ""
+let maintainer : Text = ""
+let copyright : Text = ""
+let githubOwner : Text = ""
+let githubRepoName : Text = ""
+
+let _ = assert : libName != ""
+let _ = assert : version != ""
+let _ = assert : author != ""
+let _ = assert : maintainer != ""
+let _ = assert : copyright != ""
+let _ = assert : githubOwner != ""
+let _ = assert : githubRepoName != ""
+
+let extraSourceFiles : List Text =
+    [ "README.md"
+    , "CHANGELOG.md"
+    ] 
+
+let dataFiles : List Text = 
+    []
+
+let commonGhcOptions : List Text = 
+    [ "-Wall"
+    , "-Wcompat"
+    , "-Widentities"
+    , "-Wincomplete-record-updates"
+    , "-Wincomplete-uni-patterns"
+    , "-Wmissing-export-lists"
+    , "-Wmissing-home-modules"
+    , "-Wredundant-constraints"
+    ]
+
+let ghcOptions : List Text =
+    [ "-threaded"
+    , "-rtsopts"
+    , "-with-rtsopts=-N"
+    ]
+
+let dependencies : List Text =
+    [ "base"
+    , "boxes"
+    , "bytestring"
+    , "cereal"
+    , "containers"
+    , "directory"
+    , "file-embed"
+    , "filepath"
+    , "generic-lens"
+    , "hashable"
+    , "microlens"
+    , "mtl"
+    , "optparse-applicative"
+    , "regex-tdfa"
+    , "template-haskell"
+    , "text"
+    , "time"
+    , "transformers"
+    , "unordered-containers"
+    , "witch"
+    ]
+
+let extTypeSystem : List Text =
+    [ "FlexibleContexts"
+    , "FlexibleInstances"
+    , "MultiParamTypeClasses"
+    , "FunctionalDependencies"
+    , "ConstraintKinds"
+    , "ScopedTypeVariables"
+    , "DataKinds"
+    , "TypeApplications"
+    ]
+
+let extDeriving : List Text =
+    [ "DeriveGeneric"
+    , "DeriveAnyClass"
+    , "GeneralizedNewtypeDeriving"
+    , "DerivingStrategies"
+    , "StandaloneDeriving"
+    , "DerivingVia"
+    ]
+
+let extOverloading : List Text =
+    [ "OverloadedStrings"
+    , "OverloadedLists"
+    ]
+
+let extRecords : List Text =
+    [ "DuplicateRecordFields"
+    , "OverloadedRecordDot"
+    , "OverloadedLabels"
+    , "NoFieldSelectors"
+    , "RecordWildCards"
+    , "NamedFieldPuns"
+    ]
+
+let extGeneralSyntax : List Text =
+    [ "ImportQualifiedPost"
+    , "BlockArguments"
+    , "TupleSections"
+    , "LambdaCase"
+    , "MultiWayIf"
+    , "BangPatterns"
+    ]
+
+let defaultExtensions : List Text 
+    = extTypeSystem
+    # extDeriving
+    # extOverloading
+    # extRecords
+    # extGeneralSyntax
+
+in 
+    { name = libName
+    , version = version
+    , github = "${githubOwner}/${githubRepoName}"
+    , license = "BSD-3-Clause"
+    , author = author
+    , maintainer = maintainer
+    , copyright = copyright
+    , extra-source-files = extraSourceFiles
+    , data-files = dataFiles
+    , description = "Please see the README on GitHub at <https://github.com/${githubOwner}/${githubRepoName}#readme>"
+    , dependencies = dependencies
+    , ghc-options = commonGhcOptions
+    , library =
+        { source-dirs = "src"
+        , default-extensions = defaultExtensions
+        }
+    , executables = 
+        { todo =
+            { main = "Main.hs"
+            , source-dirs = "app"
+            , ghc-options = ghcOptions
+            , dependencies = [libName]
+            , default-extensions = defaultExtensions
+            }
+        }
+    }
